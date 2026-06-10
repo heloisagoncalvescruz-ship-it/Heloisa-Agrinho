@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agro Forte, Futuro Sustentável - Agrinho 2026</title>
+    <!-- Google Fonts para Estética Texas 2000 & Modernidade -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Crete+Round:ital@0;1&family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- DESIGN TOKENS & VARIÁVEIS --- */
+        :root {
+            --sky-blue: #0284c7;
+            --sky-light: #bae6fd;
+            --forest-green: #1b4332;
+            --leaf-green: #2d6a4f;
+            --gold-soy: #ffb703;
+            --corn-yellow: #fcbf49;
+            --texas-wood: #4a2c11;
+            --texas-sand: #fbf8f3;
+            --texas-leather: #b85a1c;
+            --text-dark: #222222;
+            --shadow-rustic: 5px 5px 0px rgba(74, 44, 17, 0.15);
+        }
+
+        /* --- CONFIGURAÇÕES GERAIS --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--texas-sand);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Alfa Slab One', serif;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- HEADER ESTILO TEXAS 2000 --- */
+        header {
+            background: linear-gradient(135deg, var(--forest-green) 0%, #0d2818 100%);
+            border-bottom: 8px double var(--gold-soy);
+            position: relative;
+            padding: 20px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .header-wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .texas-star-badge {
+            background-color: var(--gold-soy);
+            color: var(--forest-green);
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            font-size: 1.5rem;
+            font-weight: bold;
+            animation: spin 20s linear infinite;
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        .logo-text {
+            color: #fff;
+            font-size: 1.4rem;
+            text-shadow: 2px 2px 0px var(--texas-leather);
+        }
+
+        .logo-text span {
+            color: var(--gold-soy);
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            padding: 10px 20px;
+            border: 2px solid transparent;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            border-color: var(--gold-soy);
+            background-color: rgba(255, 183, 3, 0.1);
+            color: var(--gold-soy);
+        }
+
+        /* --- HERO: CÉU AZUL, FAZENDA, FLORESTA & SOL --- */
+        .hero {
+            position: relative;
+            background: linear-gradient(to bottom, var(--sky-blue) 0%, var(--sky-light) 50%, var(--corn-yellow) 100%);
+            padding: 100px 0 160px 0;
+            text-align: center;
+            border-bottom: 12px solid var(--forest-green);
+            overflow: hidden;
+        }
+
+        /* Sol Radiante */
+        .sun {
+            position: absolute;
+            top: 40px;
+            right: 10%;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle, #fff 0%, var(--gold-soy) 70%, #fb8500 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 60px rgba(255, 183, 3, 0.8);
+            animation: pulse 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        /* Nuvens Estilizadas */
+        .cloud {
+            position: absolute;
+            background: rgba(255,255,255,0.85);
+            border-radius: 100px;
+            filter: blur(1px);
+        }
+        .cloud-1 { width: 180px; height: 60px; top: 80px; left: 5%; }
+        .cloud-2 { width: 250px; height: 80px; top: 180px; right: 5%; }
+
+        .hero-badge {
+            background-color: var(--texas-wood);
+            color: var(--texas-sand);
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: 3px solid var(--gold-soy);
+            display: inline-block;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow-rustic);
+            transform: rotate(-2deg);
+        }
+
+        .hero h1 {
+            color: #fff;
+            font-size: 3.5rem;
+            line-height: 1.1;
+            max-width: 900px;
+            margin: 0 auto 20px auto;
+            text-shadow: 4px 4px 0px var(--forest-green), 7px 7px 0px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-family: 'Crete Round', serif;
+            font-size: 1.5rem;
+            color: var(--forest-green);
+            max-width: 750px;
+            margin: 0 auto 40px auto;
+            font-weight: bold;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 10px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        /* Silhueta da Transição: Fazenda e Floresta Amazônica */
+        .horizon-scene {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 140px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            pointer-events: none;
+        }
+
+        .horizon-left {
+            width: 50%;
+            height: 100%;
+            background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 150'><path d='M0,150 L500,150 L500,100 C400,110 350,80 250,110 C150,120 100,90 0,120 Z' fill='%232d6a4f'/><circle cx='80' cy='60' r='10' fill='%23ffb703'/><line x1='80' y1='60' x2='80' y2='100' stroke='%23ffb703' stroke-width='3'/><circle cx='120' cy='70' r='8' fill='%23ffb703'/><line x1='120' y1='70' x2='120' y2='105' stroke='%23ffb703' stroke-width='2'/><path d='M30,130 L45,100 L60,130 Z' fill='%231b4332'/><path d='M400,135 L420,95 L440,135 Z' fill='%231b4332'/></svg>") bottom left no-repeat;
+            background-size: cover;
+            opacity: 0.95;
+        }
+
+        .horizon-right {
+            width: 50%;
+            height: 100%;
+            background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 150'><path d='M0,150 L500,150 L500,80 C420,75 380,95 300,85 C200,80 150,115 0,110 Z' fill='%231b4332'/><path d='M150,110 Q160,70 170,110 Z M165,115 Q180,60 195,115 Z M220,105 Q240,50 260,105 Z M350,95 Q380,30 410,95 Z' fill='%23081c15'/></svg>") bottom right no-repeat;
+            background-size: cover;
+            opacity: 0.95;
+        }
+
+        /* --- CONTEÚDO PRINCIPAL --- */
+        .main-wrapper {
+            padding: 80px 0;
+            background-color: var(--texas-sand);
+            background-image: radial-gradient(rgba(74, 44, 17, 0.05) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+
+        /* Seção Introdução */
+        .intro-box {
+            background-color: #fff;
+            border: 4px solid var(--texas-wood);
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 60px;
+            box-shadow: var(--shadow-rustic);
+            position: relative;
+        }
+
+        .intro-box::before {
+            content: "★ ★ ★";
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--texas-sand);
+            padding: 0 15px;
+            color: var(--texas-leather);
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--forest-green);
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.05);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-family: 'Crete Round', serif;
+            font-style: italic;
+            color: var(--texas-leather);
+            font-size: 1.2rem;
+            margin-bottom: 35px;
+        }
+
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .intro-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.4rem; }
+        }
+
+        .intro-text p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            color: #444;
+        }
+
+        .intro-illustration {
+            background: linear-gradient(135deg, var(--sky-light) 0%, var(--corn-yellow) 100%);
+            border: 3px solid var(--texas-wood);
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        .concept-badge {
+            background-color: var(--forest-green);
+            color: #fff;
+            padding: 15px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            border: 2px dashed var(--gold-soy);
+        }
+
+        /* --- O GRANDE EQUILÍBRIO: INFOGRÁFICOS DOS ÓRGÃOS --- */
+        .org-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .org-card {
+            background: #fff;
+            border: 3px solid var(--texas-wood);
+            border-radius: 8px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: var(--shadow-rustic);
+            transition: transform 0.3s ease;
+        }
+
+        .org-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .org-logo-placeholder {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px auto;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.2rem;
+            border: 3px solid var(--texas-wood);
+        }
+
+        .bg-embrapa { background-color: #005ca9; color: #fff; }
+        .bg-mapa { background-color: #007a33; color: #ffb703; }
+        .bg-mda { background-color: #70c1b3; color: var(--forest-green); }
+        .bg-ibama { background-color: #028090; color: #fff; }
+
+        .org-card h3 {
+            font-size: 1.3rem;
+            color: var(--texas-wood);
+            margin-bottom: 15px;
+        }
+
+        .org-card p {
+            font-size: 0.95rem;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .org-tag {
+            display: inline-block;
+            background-color: var(--texas-sand);
+            border: 1.5px solid var(--texas-leather);
+            color: var(--texas-leather);
+            padding: 4px 10px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            border-radius: 20px;
+        }
+
+        /* --- SOLUÇÕES PRÁTICAS: ONDE O AGRO FORTALECE O VERDE --- */
+        .solutions-section {
+            background-color: var(--forest-green);
+            color: #fff;
+            padding: 80px 0;
+            border-top: 8px solid var(--gold-soy);
+            border-bottom: 8px solid var(--gold-soy);
+            position: relative;
+        }
+
+        .solutions-section .section-title {
+            color: var(--gold-soy);
+        }
+
+        .solutions-section .section-subtitle {
+            color: #fff;
+        }
+
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .solutions-grid { grid-template-columns: 1fr; }
+        }
+
+        .sol-item {
+            display: flex;
+            gap: 20px;
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-left: 6px solid var(--gold-soy);
+            border-radius: 0 8px 8px 0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            border-right: 1px solid rgba(255,255,255,0.1);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .sol-icon {
+            font-size: 2.5rem;
+            line-height: 1;
+        }
+
+        .sol-content h4 {
+            color: var(--gold-soy);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .sol-content p {
+            color: #e0e0e0;
+            font-size: 0.95rem;
+        }
+
+        /* --- SEÇÃO DE CONSCIENTIZAÇÃO & JOGO DE EQUILÍBRIO --- */
+        .quiz-tease {
+            text-align: center;
+            padding: 60px 0;
+        }
+
+        .card-stats {
+            background-color: #fff;
+            border: 4px solid var(--texas-wood);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: var(--shadow-rustic);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .stat-number {
+            font-family: 'Alfa Slab One', serif;
+            font-size: 3.5rem;
+            color: var(--texas-leather);
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .stat-desc {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--forest-green);
+        }
+
+        /* Ilustrações de Culturas Rústicas (Cereais) */
+        .grain-showcase {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .grain-card {
+            background: #fff;
+            border: 2px solid var(--texas-wood);
+            border-radius: 8px;
+            padding: 20px;
+            width: 180px;
+            text-align: center;
+            box-shadow: 3px 3px 0 var(--texas-wood);
+        }
+
+        .grain-emoji {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .grain-card h5 {
+            font-size: 1rem;
+            color: var(--forest-green);
+            margin-bottom: 5px;
+        }
+
+        .grain-card p {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        /* --- FOOTER ESTILO MADEIRA RÚSTICA --- */
+        footer {
+            background: linear-gradient(135deg, #3d230d 0%, #261507 100%);
+            border-top: 10px solid var(--gold-soy);
+            color: #eae2b7;
+            padding: 60px 0 20px 0;
+            font-size: 0.9rem;
+            position: relative;
+        }
+
+        /* Textura simulada de madeira por linhas horizontais sutis */
+        footer::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: repeating-linear-gradient(rgba(0,0,0,0) 0px, rgba(0,0,0,0) 10px, rgba(0,0,0,0.05) 11px, rgba(0,0,0,0.05) 12px);
+            pointer-events: none;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-col h4 {
+            color: var(--gold-soy);
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            border-bottom: 2px solid var(--texas-leather);
+            padding-bottom: 8px;
+            display: inline-block;
+        }
+
+        .footer-col p, .footer-col ul {
+            color: #d8c29d;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li::before {
+            content: "★ ";
+            color: var(--gold-soy);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            text-align: center;
+            color: #a89270;
+            font-size: 0.8rem;
+            position: relative;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container header-wrap">
+            <div class="logo-area">
+                <div class="texas-star-badge">★</div>
+                <div class="logo-text">
+                    AGRO <span>SUSTENTÁVEL</span>
+                </div>
+            </div>
+            <nav>
+                <a href="#equilibrio">O Equilíbrio</a>
+                <a href="#orgaos">Fontes Oficiais</a>
+                <a href="#solucoes">Como Fazer</a>
+                <a href="#conscientizar">Conscientização</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="sun"></div>
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        
+        <div class="container" style="position: relative; z-index: 5;">
+            <div class="hero-badge">Agrinho 2026 - Edição Especial</div>
+            <h1>Agro Forte, Futuro Sustentável</h1>
+            <p>O equilíbrio essencial entre a força da produção e a preservação do meio ambiente.</p>
+        </div>
+
+        <!-- Transição visual de Fazenda Produtiva (Esquerda) e Floresta Amazônica (Direita) -->
+        <div class="horizon-scene">
+            <div class="horizon-left" title="Campos de cultivo e produção agrícola forte"></div>
+            <div class="horizon-right" title="Florestas nativas e preservação ambiental"></div>
+        </div>
+    </section>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="main-wrapper">
+        <div class="container">
+            
+            <!-- INTRODUÇÃO / CONTEXTUALIZAÇÃO -->
+            <section id="equilibrio" class="intro-box">
+                <h2 class="section-title">O Que é o Equilíbrio no Campo?</h2>
+                <p class="section-subtitle">Produzir com inteligência para alimentar o mundo sem esgotar o amanhã.</p>
+                
+                <div class="intro-grid">
+                    <div class="intro-text">
+                        <p>O verdadeiro "Agro Forte" não compete com a floresta; ele caminha de mãos dadas com ela. A sustentabilidade no campo significa adotar métodos científicos e de manejo que garantem alta produtividade de alimentos, fibras e energia, mantendo os recursos naturais (como o solo, a água e a biodiversidade) vivos.</p>
+                        <p>Para isso, o Brasil conta com órgãos governamentais de extrema excelência técnica, que monitoram, pesquisam, auxiliam e ditam as regras para que a produção ande lado a lado com a preservação ambiental da Floresta Amazônica e dos demais biomas.</p>
+                    </div>
+                    <div class="intro-illustration">
+                        <div class="concept-badge">
+                            🌱 SISTEMA INTEGRADO<br>
+                            <span style="font-weight: 300; font-size: 0.9rem; color: #ffb703; display: block; margin-top: 5px;">Manejar o solo de forma biológica elimina a necessidade de agressões químicas severas.</span>
+                        </div>
+                        <div style="margin-top: 15px; font-weight: bold; color: var(--texas-wood); font-size: 0.9rem;">
+                            "O maior escudo do meio ambiente é a tecnologia no campo."
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FONTES GOVERNAMENTAIS / ÓRGÃOS -->
+            <section id="orgaos" style="margin-bottom: 80px;">
+                <h2 class="section-title">Quem Cuida Dessa Aliança?</h2>
+                <p class="section-subtitle">As fontes oficiais de dados e diretrizes do Agro Sustentável no Brasil</p>
+
+                <div class="org-grid">
+                    <!-- EMBRAPA -->
+                    <div class="org-card">
+                        <div class="org-logo-placeholder bg-embrapa">EMB</div>
+                        <h3>EMBRAPA</h3>
+                        <p>A Empresa Brasileira de Pesquisa Agropecuária é líder mundial em ciência tropical. Ela desenvolve bioinsumos, sementes resistentes e sistemas que eliminam emissões de carbono.</p>
+                        <span class="org-tag">Ciência e Tecnologia</span>
+                    </div>
+
+                    <!-- MAPA -->
+                    <div class="org-card">
+                        <div class="org-logo-placeholder bg-mapa">MAPA</div>
+                        <h3>MAPA</h3>
+                        <p>O Ministério da Agricultura e Pecuária elabora o <strong>Plano ABC+</strong>, direcionando bilhões em linhas de crédito de juros baixos para produtores que preservam a natureza.</p>
+                        <span class="org-tag">Políticas e Crédito Verde</span>
+                    </div>
+
+                    <!-- MDA -->
+                    <div class="org-card">
+                        <div class="org-logo-placeholder bg-mda">MDA</div>
+                        <h3>MDA</h3>
+                        <p>O Ministério do Desenvolvimento Agrário e Agricultura Familiar impulsiona o pequeno produtor a adotar sistemas agroecológicos, protegendo a biodiversidade nativa.</p>
+                        <span class="org-tag">Agricultura Familiar</span>
+                    </div>
+
+                    <!-- IBAMA -->
+                    <div class="org-card">
+                        <div class="org-logo-placeholder bg-ibama">IBAMA</div>
+                        <h3>IBAMA</h3>
+                        <p>Atua garantindo que as leis ambientais sejam cumpridas. É o órgão que gere o monitoramento do desmatamento e valida as áreas de preservação através do CAR.</p>
+                        <span class="org-tag">Fiscalização e Cadastro</span>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- SOLUÇÕES PRÁTICAS (Full Width) -->
+        <section id="solucoes" class="solutions-section">
+            <div class="container">
+                <h2 class="section-title">Como ter o Agro Forte e Preservar?</h2>
+                <p class="section-subtitle">As principais práticas sustentáveis aplicadas hoje no Brasil</p>
+
+                <div class="solutions-grid">
+                    <!-- Solução 1 -->
+                    <div class="sol-item">
+                        <div class="sol-icon">🌲</div>
+                        <div class="sol-content">
+                            <h4>ILPF (Integração Lavoura-Pecuária-Floresta)</h4>
+                            <p>Técnica validada pela EMBRAPA que mistura, na mesma fazenda, o plantio de grãos, a criação de gado e o cultivo de árvores nativas ou comerciais. Isso protege o solo e gera sombra para o gado.</p>
+                        </div>
+                    </div>
+
+                    <!-- Solução 2 -->
+                    <div class="sol-item">
+                        <div class="sol-icon">🚜</div>
+                        <div class="sol-content">
+                            <h4>Plantio Direto na Palha</h4>
+                            <p>Evita arar a terra antes de plantar, depositando as sementes sobre os restos da colheita anterior. Mantém a umidade do solo, evita a erosão e economiza água.</p>
+                        </div>
+                    </div>
+
+                    <!-- Solução 3 -->
+                    <div class="sol-item">
+                        <div class="sol-icon">🪲</div>
+                        <div class="sol-content">
+                            <h4>Bioinsumos e Controle Biológico</h4>
+                            <p>Utilização de inimigos naturais (insetos do bem, bactérias benéficas) para combater pragas e nutrir as plantas, reduzindo drasticamente o uso de defensivos agrícolas químicos.</p>
+                        </div>
+                    </div>
+
+                    <!-- Solução 4 -->
+                    <div class="sol-item">
+                        <div class="sol-icon">🛰️</div>
+                        <div class="sol-content">
+                            <h4>Agricultura de Precisão</h4>
+                            <p>Uso de satélites, GPS e drones para aplicar fertilizantes e água apenas onde a planta realmente precisa, evitando desperdício de insumos agrícolas e poluição de lençóis freáticos.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO DE CONSCIENTIZAÇÃO -->
+        <section id="conscientizar" class="main-wrapper" style="padding-top: 80px;">
+            <div class="container">
+                <h2 class="section-title">A Força de Nossas Culturas</h2>
+                <p class="section-subtitle">Os grãos que alimentam o planeta cultivados em equilíbrio</p>
+
+                <div class="grain-showcase">
+                    <!-- Soja -->
+                    <div class="grain-card">
+                        <div class="grain-emoji">🌱</div>
+                        <h5>SOJA</h5>
+                        <p>O grão de ouro do Brasil. Hoje cultivado sob monitoramento rígido contra desmatamento.</p>
+                    </div>
+
+                    <!-- Milho -->
+                    <div class="grain-card">
+                        <div class="grain-emoji">🌽</div>
+                        <h5>MILHO</h5>
+                        <p>Base da alimentação animal e rotação de cultura crucial para reter nutrientes no solo.</p>
+                    </div>
+
+                    <!-- Floresta -->
+                    <div class="grain-card">
+                        <div class="grain-emoji">🌳</div>
+                        <h5>FLORESTAS</h5>
+                        <p>As reservas legais (de até 80% na Amazônia) regulam as chuvas que molham as lavouras.</p>
+                    </div>
+                </div>
+
+                <div class="quiz-tease" style="margin-top: 60px;">
+                    <div class="card-stats">
+                        <div class="stat-number">66%</div>
+                        <div class="stat-desc">Do Território Brasileiro é Preservado</div>
+                        <p style="margin-top: 15px; color: #666; font-size: 0.95rem;">
+                            Dados oficiais mostram que o produtor rural brasileiro preserva, em média, mais vegetação nativa dentro de suas terras do que em qualquer outra potência agrícola do planeta, mostrando que o <strong>Cadastro Ambiental Rural (CAR/IBAMA)</strong> é uma ferramenta que funciona.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                
+                <div class="footer-col">
+                    <h4>Tema do Agrinho 2026</h4>
+                    <p><em>"Agro forte, futuro sustentável: equilíbrio entre produção e meio ambiente."</em></p>
+                    <p style="margin-top: 15px; font-size: 0.85rem; color: #a89270;">
+                        Incentivando a nova geração a pensar na conservação ambiental unida à força econômica do nosso campo.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Bases Legais e Técnicas</h4>
+                    <ul>
+                        <li>Código Florestal Brasileiro (Lei 12.651)</li>
+                        <li>Plano de Agricultura de Baixa Emissão (Plano ABC+)</li>
+                        <li>Cadastro Ambiental Rural (CAR)</li>
+                        <li>Pronaf Sustentável e Agroecológico</li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Compromisso Nacional</h4>
+                    <p>Produzir mais em cada hectare já aberto impede o avanço sobre áreas nativas da Amazônia e do Cerrado. O avanço tecnológico é a barreira contra o desmatamento ilegal.</p>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                &copy; 2026 Agrinho Paraná - Agro Forte, Futuro Sustentável. Desenvolvido para fins educacionais e conscientização social.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
